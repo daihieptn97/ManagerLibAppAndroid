@@ -1,0 +1,99 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+
+# Gradle files
+.gradle/
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Keystore files (IMPORTANT - do not commit)
+*.jks
+*.keystore
+
+# Log Files
+*.log
+
+# Navigation editor temp files
+.navigation/
+
+# Android Studio captures
+captures/
+
+# External native build folder
+.externalNativeBuild/
+.cxx/
+
+# Google Services (Firebase config sometimes sensitive)
+google-services.json
+
+# Proguard folder generated
+proguard/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NDK
+obj/
+
+# Kotlin
+*.kotlin_module
+
+# IntelliJ
+out/
+
+# Signing configs (if you store locally)
+signingConfigs/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Firebase Crashlytics
+com_crashlytics_export_strings.xml
+
+# Misc
+*.orig
+*.rej
