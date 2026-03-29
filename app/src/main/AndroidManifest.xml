@@ -11,15 +11,35 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Quanlythuvien">
+
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:noHistory="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".LoginActivity" android:exported="false"/>
+        <activity android:name=".RegisterActivity" android:exported="false"/>
+
+        <!-- Reader screens -->
+        <activity android:name=".reader.ReaderMainActivity" android:exported="false"/>
+        <activity android:name=".reader.BookDetailActivity" android:exported="false"/>
+        <activity android:name=".reader.BorrowRequestActivity" android:exported="false"/>
+
+        <!-- Librarian screens -->
+        <activity android:name=".librarian.LibrarianMainActivity" android:exported="false"/>
+        <activity android:name=".librarian.AddEditBookActivity" android:exported="false"/>
+
+        <!-- Admin screens -->
+        <activity android:name=".admin.AdminMainActivity" android:exported="false"/>
+
+        <!-- Legacy launcher (kept to avoid build errors) -->
+        <activity android:name=".MainActivity" android:exported="false"/>
+
     </application>
 
 </manifest>

@@ -1,3 +1,68 @@
 <resources>
-    <string name="app_name">quanlythuvien</string>
+    <string name="app_name">Quản Lý Thư Viện</string>
+    <!-- Auth -->
+    <string name="login">Đăng Nhập</string>
+    <string name="register">Đăng Ký</string>
+    <string name="email">Email</string>
+    <string name="password">Mật Khẩu</string>
+    <string name="full_name">Họ và Tên</string>
+    <string name="phone">Số Điện Thoại</string>
+    <string name="confirm_password">Xác Nhận Mật Khẩu</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="no_account">Chưa có tài khoản? Đăng ký</string>
+    <string name="have_account">Đã có tài khoản? Đăng nhập</string>
+    <!-- Books -->
+    <string name="books">Sách</string>
+    <string name="book_title">Tên Sách</string>
+    <string name="author">Tác Giả</string>
+    <string name="isbn">ISBN</string>
+    <string name="year">Năm Xuất Bản</string>
+    <string name="category">Thể Loại</string>
+    <string name="description">Mô Tả</string>
+    <string name="quantity">Số Lượng</string>
+    <string name="available">Còn Lại</string>
+    <string name="search_books">Tìm kiếm sách...</string>
+    <!-- Borrow -->
+    <string name="borrow">Mượn Sách</string>
+    <string name="return_book">Trả Sách</string>
+    <string name="borrow_date">Ngày Mượn</string>
+    <string name="due_date">Hạn Trả</string>
+    <string name="return_date">Ngày Trả</string>
+    <string name="penalty_fee">Phí Phạt</string>
+    <string name="borrow_history">Lịch Sử Mượn</string>
+    <!-- Status -->
+    <string name="status_pending">Chờ Duyệt</string>
+    <string name="status_approved">Đã Duyệt</string>
+    <string name="status_returned">Đã Trả</string>
+    <string name="status_rejected">Bị Từ Chối</string>
+    <string name="status_overdue">Quá Hạn</string>
+    <!-- Navigation -->
+    <string name="home">Trang Chủ</string>
+    <string name="search">Tìm Kiếm</string>
+    <string name="my_borrows">Sách Mượn</string>
+    <string name="account">Tài Khoản</string>
+    <string name="dashboard">Tổng Quan</string>
+    <string name="manage_books">Quản Lý Sách</string>
+    <string name="approve">Duyệt Mượn</string>
+    <string name="statistics">Thống Kê</string>
+    <string name="users">Người Dùng</string>
+    <string name="settings">Cài Đặt</string>
+    <string name="logs">Nhật Ký</string>
+    <string name="logout">Đăng Xuất</string>
+    <!-- Common -->
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+    <string name="delete">Xóa</string>
+    <string name="edit">Sửa</string>
+    <string name="add">Thêm</string>
+    <string name="confirm">Xác Nhận</string>
+    <string name="yes">Có</string>
+    <string name="no">Không</string>
+    <string name="ok">OK</string>
+    <string name="error">Lỗi</string>
+    <string name="success">Thành Công</string>
+    <string name="loading">Đang tải...</string>
+    <string name="no_data">Không có dữ liệu</string>
+    <string name="borrow_request">Yêu Cầu Mượn</string>
+    <string name="approve_borrow">Duyệt Mượn/Trả</string>
 </resources>
