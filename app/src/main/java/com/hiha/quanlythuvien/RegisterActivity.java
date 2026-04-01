@@ -3,11 +3,14 @@ package com.hiha.quanlythuvien;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.textfield.TextInputEditText;
 import com.hiha.quanlythuvien.database.AppDatabase;
@@ -28,6 +31,17 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Đăng ký tài khoản");
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true); // Hiển thị nút Back mặc định
+// Code ép màu Status Bar
+            Window window = getWindow();
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(ContextCompat.getColor(this, R.color.green_primary_dark));
+        }
+
+
         db = AppDatabase.getInstance(this);
 
         etFullName = findViewById(R.id.etFullName);
@@ -38,10 +52,16 @@ public class RegisterActivity extends AppCompatActivity {
         btnRegister = findViewById(R.id.btnRegister);
         tvError = findViewById(R.id.tvError);
 
-        ImageView btnBack = findViewById(R.id.btnBack);
-        btnBack.setOnClickListener(v -> finish());
+//        ImageView btnBack = findViewById(R.id.btnBack);
+//        btnBack.setOnClickListener(v -> finish());
 
         btnRegister.setOnClickListener(v -> attemptRegister());
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 
     private void attemptRegister() {
@@ -55,10 +75,10 @@ public class RegisterActivity extends AppCompatActivity {
             showError("Vui lòng điền đầy đủ thông tin");
             return;
         }
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            showError("Email không hợp lệ");
-            return;
-        }
+//        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+//            showError("Email không hợp lệ");
+//            return;
+//        }
 //        if (phone.length() != 10 || !phone.matches("\\d+")) {
 //            showError("Số điện thoại phải gồm 10 chữ số");
 //            return;

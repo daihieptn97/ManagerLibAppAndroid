@@ -28,8 +28,8 @@ public class AddEditBookActivity extends AppCompatActivity {
     private Book existingBook;
     private boolean isEditMode = false;
 
-    private EditText etTitle, etAuthor, etIsbn, etYear, etQuantity, etDescription;
-    private Spinner spinnerCategory;
+    private EditText etTitle, etAuthor, etIsbn, etYear, etQuantity, etDescription, etCategory;
+
     private Button btnSave, btnDelete;
 
     private static final String[] CATEGORIES = {
@@ -57,14 +57,13 @@ public class AddEditBookActivity extends AppCompatActivity {
         etYear = findViewById(R.id.etYear);
         etQuantity = findViewById(R.id.etQuantity);
         etDescription = findViewById(R.id.etDescription);
-        spinnerCategory = findViewById(R.id.spinnerCategory);
+
         btnSave = findViewById(R.id.btnSave);
         btnDelete = findViewById(R.id.btnDelete);
 
-        ArrayAdapter<String> categoryAdapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, CATEGORIES);
-        categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerCategory.setAdapter(categoryAdapter);
+        etCategory = findViewById(R.id.etCategory);
+
+
 
         int bookId = getIntent().getIntExtra(Constants.EXTRA_BOOK_ID, -1);
         if (bookId != -1) {
@@ -89,15 +88,16 @@ public class AddEditBookActivity extends AppCompatActivity {
                 etTitle.setText(existingBook.getTitle());
                 etAuthor.setText(existingBook.getAuthor());
                 etIsbn.setText(existingBook.getIsbn());
-                etYear.setText(existingBook.getYear());
+                etYear.setText(existingBook.getYear() + "");
                 etQuantity.setText(String.valueOf(existingBook.getQuantity()));
                 etDescription.setText(existingBook.getDescription());
-                for (int i = 0; i < CATEGORIES.length; i++) {
-                    if (CATEGORIES[i].equals(existingBook.getCategory())) {
-                        spinnerCategory.setSelection(i);
-                        break;
-                    }
-                }
+                etCategory.setText(existingBook.getCategory());
+//                for (int i = 0; i < CATEGORIES.length; i++) {
+//                    if (CATEGORIES[i].equals(existingBook.getCategory())) {
+//                        etCategory.setSelection(i);
+//                        break;
+//                    }
+//                }
             });
         });
     }
@@ -109,7 +109,6 @@ public class AddEditBookActivity extends AppCompatActivity {
         String year = etYear.getText().toString().trim();
         String quantityStr = etQuantity.getText().toString().trim();
         String description = etDescription.getText().toString().trim();
-        String category = spinnerCategory.getSelectedItem().toString();
 
         if (TextUtils.isEmpty(title)) {
             etTitle.setError("Tên sách không được để trống");
@@ -148,7 +147,7 @@ public class AddEditBookActivity extends AppCompatActivity {
                 existingBook.setYear(Integer.parseInt(year));
                 existingBook.setQuantity(quantity);
                 existingBook.setAvailable(newAvailable);
-                existingBook.setCategory(category);
+                existingBook.setCategory(etCategory.getText().toString());
                 existingBook.setDescription(description);
                 existingBook.setUpdatedAt(now);
                 db.bookDao().update(existingBook);
@@ -172,7 +171,7 @@ public class AddEditBookActivity extends AppCompatActivity {
                 book.setYear(Integer.parseInt(year));
                 book.setQuantity(quantity);
                 book.setAvailable(quantity);
-                book.setCategory(category);
+                book.setCategory(etCategory.getText().toString());
                 book.setDescription(description);
                 book.setCreatedAt(now);
                 book.setUpdatedAt(now);

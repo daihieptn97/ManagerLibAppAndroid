@@ -1,6 +1,7 @@
 package com.hiha.quanlythuvien.reader.fragments;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,7 +41,13 @@ public class BorrowHistoryFragment extends Fragment {
         TabLayout tabLayout = view.findViewById(R.id.tabLayout);
         tvEmpty = view.findViewById(R.id.tvEmpty);
 
-//        adapter = new BorrowRecordAdapter(false, null);
+        adapter = new BorrowRecordAdapter(requireContext(), true, new BorrowRecordAdapter.OnRecordClickListener() {
+            @Override
+            public void onRecordClick(BorrowRecord record) {
+
+            }
+        });
+
         rvBorrows.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvBorrows.setAdapter(adapter);
 
@@ -52,12 +59,20 @@ public class BorrowHistoryFragment extends Fragment {
                 currentTab = tab.getPosition();
                 loadTab(currentTab);
             }
-            @Override public void onTabUnselected(TabLayout.Tab tab) {}
-            @Override public void onTabReselected(TabLayout.Tab tab) {}
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+            }
         });
 
         return view;
     }
+
+
 
     private void loadTab(int tab) {
         int userId = session.getUserId();
@@ -78,17 +93,16 @@ public class BorrowHistoryFragment extends Fragment {
                 default:
                     records = new ArrayList<>();
             }
-            List<BorrowRecordItem> finalItems = new ArrayList<>();
-            for (BorrowRecord r : records) {
-                Book book = db.bookDao().findById(r.getBookId());
-                finalItems.add(new BorrowRecordItem(r, book != null ? book.getTitle() : null, null));
-            }
+
+            Log.d("DEBUG123", "loadTab: " + records.size());
+
             if (getActivity() != null) {
                 requireActivity().runOnUiThread(() -> {
-//                    adapter.setRecords(finalItems);
-                    if (finalItems.isEmpty()) {
+                    adapter.setRecords(records);
+                    if (records.isEmpty()) {
                         tvEmpty.setVisibility(View.VISIBLE);
                     } else {
+
                         tvEmpty.setVisibility(View.GONE);
                     }
                 });

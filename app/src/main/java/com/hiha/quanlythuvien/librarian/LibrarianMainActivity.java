@@ -11,12 +11,18 @@ import com.hiha.quanlythuvien.librarian.fragments.ApproveBorrowFragment;
 import com.hiha.quanlythuvien.librarian.fragments.LibrarianDashboardFragment;
 import com.hiha.quanlythuvien.librarian.fragments.ManageBooksFragment;
 import com.hiha.quanlythuvien.librarian.fragments.StatisticsFragment;
+import com.hiha.quanlythuvien.reader.fragments.AccountFragment;
 
 public class LibrarianMainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_librarian_main);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
 
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
         if (savedInstanceState == null) {
@@ -34,6 +40,8 @@ public class LibrarianMainActivity extends AppCompatActivity {
                 fragment = new ApproveBorrowFragment();
             } else if (id == R.id.nav_statistics) {
                 fragment = new StatisticsFragment();
+            } else if (id == R.id.nav_account) {
+                fragment = new AccountFragment();
             }
             if (fragment != null) {
                 loadFragment(fragment);

@@ -22,14 +22,27 @@ public class BookDetailActivity extends AppCompatActivity {
     private Book currentBook;
 
     @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
+    }
+
+
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_book_detail);
 
+
+        if (getSupportActionBar() != null) {
+
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true); // Hiển thị nút Back mặc định
+
+        }
         db = AppDatabase.getInstance(this);
         session = new SessionManager(this);
 
-        ImageView btnBack = findViewById(R.id.btnBack);
         TextView tvTitle = findViewById(R.id.tvTitle);
         TextView tvAuthor = findViewById(R.id.tvAuthor);
         TextView tvCategory = findViewById(R.id.tvCategory);
@@ -40,7 +53,6 @@ public class BookDetailActivity extends AppCompatActivity {
         TextView tvDescription = findViewById(R.id.tvDescription);
         Button btnBorrow = findViewById(R.id.btnBorrow);
 
-        btnBack.setOnClickListener(v -> finish());
 
         int bookId = getIntent().getIntExtra(Constants.EXTRA_BOOK_ID, -1);
         if (bookId == -1) {

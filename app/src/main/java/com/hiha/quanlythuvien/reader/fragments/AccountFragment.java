@@ -72,10 +72,10 @@ public class AccountFragment extends Fragment {
                 Toast.makeText(requireContext(), "Vui lòng điền đầy đủ thông tin", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (newPhone.length() != 10 || !newPhone.matches("\\d+")) {
-                Toast.makeText(requireContext(), "Số điện thoại không hợp lệ", Toast.LENGTH_SHORT).show();
-                return;
-            }
+//            if (newPhone.length() != 10 || !newPhone.matches("\\d+")) {
+//                Toast.makeText(requireContext(), "Số điện thoại không hợp lệ", Toast.LENGTH_SHORT).show();
+//                return;
+//            }
 
             AppDatabase.databaseWriteExecutor.execute(() -> {
                 currentUser.setFullName(newName);

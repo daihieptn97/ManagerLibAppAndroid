@@ -19,6 +19,11 @@ public class AdminMainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_main);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
+
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
         loadFragment(new AdminDashboardFragment());
 
@@ -34,8 +39,8 @@ public class AdminMainActivity extends AppCompatActivity {
                 loadFragment(new AccountFragment());
             } else if (id == R.id.nav_account) {
                 loadFragment( new AccountFragment());
-
             }
+
             return true;
         });
     }

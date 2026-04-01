@@ -26,6 +26,10 @@ public class HomeFragment extends Fragment {
     private AppDatabase db;
     private SessionManager session;
     private BookAdapter adapter;
+    private TextView tvBorrowingCount;
+    private TextView tvPendingCount;
+    private TextView tvHistoryCount;
+    private RecyclerView rvBooks;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -36,10 +40,10 @@ public class HomeFragment extends Fragment {
 
         TextView tvGreeting = view.findViewById(R.id.tvGreeting);
         TextView tvUserName = view.findViewById(R.id.tvUserName);
-        TextView tvBorrowingCount = view.findViewById(R.id.tvBorrowingCount);
-        TextView tvPendingCount = view.findViewById(R.id.tvPendingCount);
-        TextView tvHistoryCount = view.findViewById(R.id.tvHistoryCount);
-        RecyclerView rvBooks = view.findViewById(R.id.rvBooks);
+        tvBorrowingCount = view.findViewById(R.id.tvBorrowingCount);
+        tvPendingCount = view.findViewById(R.id.tvPendingCount);
+        tvHistoryCount = view.findViewById(R.id.tvHistoryCount);
+        rvBooks = view.findViewById(R.id.rvBooks);
         TextInputEditText etSearch = view.findViewById(R.id.etSearch);
 
         tvGreeting.setText("Xin chào,");
@@ -52,25 +56,6 @@ public class HomeFragment extends Fragment {
         });
         rvBooks.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvBooks.setAdapter(adapter);
-
-        // Load stats and books in background
-        AppDatabase.databaseWriteExecutor.execute(() -> {
-            int userId = session.getUserId();
-            int borrowing = db.borrowRecordDao().countActiveBorrowsByUser(userId);
-            List<Book> books = db.bookDao().getAvailableBooks();
-
-            List<com.hiha.quanlythuvien.entity.BorrowRecord> pending =
-                db.borrowRecordDao().getByUserAndStatus(userId, Constants.BORROW_PENDING);
-            List<com.hiha.quanlythuvien.entity.BorrowRecord> returned =
-                db.borrowRecordDao().getByUserAndStatus(userId, Constants.BORROW_RETURNED);
-
-            requireActivity().runOnUiThread(() -> {
-                tvBorrowingCount.setText(String.valueOf(borrowing));
-                tvPendingCount.setText(String.valueOf(pending.size()));
-                tvHistoryCount.setText(String.valueOf(returned.size()));
-                adapter.setBooks(books);
-            });
-        });
 
         etSearch.setOnEditorActionListener((v, actionId, event) -> {
             String query = etSearch.getText() != null ? etSearch.getText().toString().trim() : "";
@@ -86,6 +71,36 @@ public class HomeFragment extends Fragment {
             return true;
         });
 
+        // Load stats and books
+        loadData();
+
         return view;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Refresh data mỗi khi Fragment được hiển thị lại
+        loadData();
+    }
+
+    private void loadData() {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            int userId = session.getUserId();
+            int borrowing = db.borrowRecordDao().countActiveBorrowsByUser(userId);
+            List<Book> books = db.bookDao().getAvailableBooks();
+
+            List<com.hiha.quanlythuvien.entity.BorrowRecord> pending =
+                    db.borrowRecordDao().getByUserAndStatus(userId, Constants.BORROW_PENDING);
+            List<com.hiha.quanlythuvien.entity.BorrowRecord> returned =
+                    db.borrowRecordDao().getByUserAndStatus(userId, Constants.BORROW_RETURNED);
+
+            requireActivity().runOnUiThread(() -> {
+                tvBorrowingCount.setText(String.valueOf(borrowing));
+                tvPendingCount.setText(String.valueOf(pending.size()));
+                tvHistoryCount.setText(String.valueOf(returned.size()));
+                adapter.setBooks(books);
+            });
+        });
     }
 }

@@ -23,15 +23,30 @@ public class BorrowRequestActivity extends AppCompatActivity {
     private AppDatabase db;
     private SessionManager session;
 
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
+    }
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_borrow_request);
 
+
+        if (getSupportActionBar() != null) {
+
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true); // Hiển thị nút Back mặc định
+
+        }
+
         db = AppDatabase.getInstance(this);
         session = new SessionManager(this);
 
-        ImageView btnBack = findViewById(R.id.btnBack);
+
         TextView tvBookTitle = findViewById(R.id.tvBookTitle);
         TextView tvBookAuthor = findViewById(R.id.tvBookAuthor);
         TextView tvBorrowDate = findViewById(R.id.tvBorrowDate);
@@ -39,7 +54,6 @@ public class BorrowRequestActivity extends AppCompatActivity {
         TextView tvBorrowDays = findViewById(R.id.tvBorrowDays);
         Button btnConfirm = findViewById(R.id.btnConfirmBorrow);
 
-        btnBack.setOnClickListener(v -> finish());
 
         int bookId = getIntent().getIntExtra(Constants.EXTRA_BOOK_ID, -1);
         if (bookId == -1) {
@@ -80,14 +94,14 @@ public class BorrowRequestActivity extends AppCompatActivity {
 
                 if (activeBorrows >= maxBorrow) {
                     runOnUiThread(() ->
-                        Toast.makeText(this, "Bạn đã đạt giới hạn " + maxBorrow + " quyển mượn cùng lúc", Toast.LENGTH_LONG).show());
+                            Toast.makeText(this, "Bạn đã đạt giới hạn " + maxBorrow + " quyển mượn cùng lúc", Toast.LENGTH_LONG).show());
                     return;
                 }
 
                 Book book = db.bookDao().findById(bookId);
                 if (book == null || book.getAvailable() <= 0) {
                     runOnUiThread(() ->
-                        Toast.makeText(this, "Sách không còn khả dụng", Toast.LENGTH_SHORT).show());
+                            Toast.makeText(this, "Sách không còn khả dụng", Toast.LENGTH_SHORT).show());
                     return;
                 }
 
@@ -95,15 +109,15 @@ public class BorrowRequestActivity extends AppCompatActivity {
                 BorrowRecord record = new BorrowRecord(userId, bookId, due);
                 db.borrowRecordDao().insert(record);
                 db.logDao().insert(new Log(userId, "Yêu cầu mượn",
-                    session.getUserName() + " yêu cầu mượn sách: " + book.getTitle()));
+                        session.getUserName() + " yêu cầu mượn sách: " + book.getTitle()));
 
                 runOnUiThread(() -> {
                     new AlertDialog.Builder(this)
-                        .setTitle("Thành Công")
-                        .setMessage("Yêu cầu mượn sách đã được gửi!\nVui lòng chờ thủ thư xác nhận.")
-                        .setPositiveButton("OK", (d, w) -> finish())
-                        .setCancelable(false)
-                        .show();
+                            .setTitle("Thành Công")
+                            .setMessage("Yêu cầu mượn sách đã được gửi!\nVui lòng chờ thủ thư xác nhận.")
+                            .setPositiveButton("OK", (d, w) -> finish())
+                            .setCancelable(false)
+                            .show();
                 });
             });
         });

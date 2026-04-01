@@ -1,12 +1,15 @@
 package com.hiha.quanlythuvien;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
 
 import com.google.android.material.textfield.TextInputEditText;
 import com.hiha.quanlythuvien.admin.AdminMainActivity;
@@ -28,7 +31,21 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
+        Window window = getWindow();
+
+// BẮT BUỘC dòng này
+        window.setStatusBarColor(getResources().getColor(R.color.green_primary_dark));
+
+// Tắt status bar trắng (icon đen)
+        View decor = window.getDecorView();
+        decor.setSystemUiVisibility(0);
+        getWindow().setStatusBarColor(Color.RED);
+
+
         setContentView(R.layout.activity_login);
+
 
         db = AppDatabase.getInstance(this);
         session = new SessionManager(this);

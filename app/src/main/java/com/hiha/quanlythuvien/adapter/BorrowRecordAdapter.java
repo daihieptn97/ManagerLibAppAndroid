@@ -54,68 +54,108 @@ public class BorrowRecordAdapter extends RecyclerView.Adapter<BorrowRecordAdapte
         Context ctx = holder.itemView.getContext();
 
         // Get book info cached from db (run on same thread - UI thread adapter binding)
-        Book book = db.bookDao().findById(record.getBookId());
-        if (book != null) {
-            holder.tvBookTitle.setText(book.getTitle());
-        } else {
-            holder.tvBookTitle.setText("Sách #" + record.getBookId());
-        }
+//        Book book = db.bookDao().findById(record.getBookId());
+//        if (book != null) {
+//            holder.tvBookTitle.setText(book.getTitle());
+//        } else {
+//            holder.tvBookTitle.setText("Sách #" + record.getBookId());
+//        }
 
-        if (showUserName) {
-            User user = db.userDao().findById(record.getUserId());
-            if (user != null) {
-                holder.tvUserName.setText("Độc giả: " + user.getFullName());
-                holder.tvUserName.setVisibility(View.VISIBLE);
+
+        // Use coroutines for cleaner async handling
+        new Thread(() -> {
+            Book book = db.bookDao().findById(record.getBookId());
+
+            holder.itemView.post(() -> {
+                if (book != null) {
+                    holder.tvBookTitle.setText(book.getTitle());
+                } else {
+                    holder.tvBookTitle.setText("Sách #" + record.getBookId());
+                }
+            });
+
+
+            if (showUserName) {
+                User user = db.userDao().findById(record.getUserId());
+                if (user != null) {
+                    holder.tvUserName.setText("Độc giả: " + user.getFullName());
+                    holder.tvUserName.setVisibility(View.VISIBLE);
+                } else {
+                    holder.tvUserName.setVisibility(View.GONE);
+                }
             } else {
                 holder.tvUserName.setVisibility(View.GONE);
             }
-        } else {
-            holder.tvUserName.setVisibility(View.GONE);
+
+        }).start();
+
+        if (record == null) {
+            holder.itemView.setVisibility(View.GONE);
+            return;
         }
+        holder.itemView.setVisibility(View.VISIBLE);
 
-        holder.tvBorrowDate.setText("Mượn: " + DateUtils.formatDate(record.getBorrowDate()));
-        holder.tvDueDate.setText("Hạn: " + DateUtils.formatDate(record.getDueDate()));
 
-        String status = record.getStatus();
-        holder.tvStatus.setText(getStatusText(status));
-        holder.tvStatus.setTextColor(getStatusColor(ctx, status));
+        if (record != null) {
 
-        if (record.getPenaltyFee() > 0) {
-            holder.tvPenalty.setVisibility(View.VISIBLE);
-            holder.tvPenalty.setText(String.format(Locale.getDefault(), "Phí phạt: %,.0f VND", record.getPenaltyFee()));
-        } else {
-            holder.tvPenalty.setVisibility(View.GONE);
+            holder.tvBorrowDate.setText("Mượn: " + DateUtils.formatDate(record.getBorrowDate()));
+            holder.tvDueDate.setText("Hạn: " + DateUtils.formatDate(record.getDueDate()));
+
+            String status = record.getStatus();
+            holder.tvStatus.setText(getStatusText(status));
+            holder.tvStatus.setTextColor(getStatusColor(ctx, status));
+
+            if (record.getPenaltyFee() > 0) {
+                holder.tvPenalty.setVisibility(View.VISIBLE);
+                holder.tvPenalty.setText(String.format(Locale.getDefault(), "Phí phạt: %,.0f VND", record.getPenaltyFee()));
+            } else {
+                holder.tvPenalty.setVisibility(View.GONE);
+            }
+
+            holder.itemView.setOnClickListener(v -> {
+                if (listener != null) listener.onRecordClick(record);
+            });
         }
-
-        holder.itemView.setOnClickListener(v -> {
-            if (listener != null) listener.onRecordClick(record);
-        });
     }
 
     private String getStatusText(String status) {
         switch (status) {
-            case "PENDING": return "Chờ Duyệt";
-            case "APPROVED": return "Đã Duyệt";
-            case "RETURNED": return "Đã Trả";
-            case "REJECTED": return "Bị Từ Chối";
-            case "OVERDUE": return "Quá Hạn";
-            default: return status;
+            case "PENDING":
+                return "Chờ Duyệt";
+            case "APPROVED":
+                return "Đã Duyệt";
+            case "RETURNED":
+                return "Đã Trả";
+            case "REJECTED":
+                return "Bị Từ Chối";
+            case "OVERDUE":
+                return "Quá Hạn";
+            default:
+                return status;
         }
     }
 
     private int getStatusColor(Context ctx, String status) {
         switch (status) {
-            case "PENDING": return ctx.getColor(R.color.status_pending);
-            case "APPROVED": return ctx.getColor(R.color.status_approved);
-            case "RETURNED": return ctx.getColor(R.color.status_returned);
-            case "REJECTED": return ctx.getColor(R.color.status_rejected);
-            case "OVERDUE": return ctx.getColor(R.color.status_overdue);
-            default: return ctx.getColor(R.color.text_secondary);
+            case "PENDING":
+                return ctx.getColor(R.color.status_pending);
+            case "APPROVED":
+                return ctx.getColor(R.color.status_approved);
+            case "RETURNED":
+                return ctx.getColor(R.color.status_returned);
+            case "REJECTED":
+                return ctx.getColor(R.color.status_rejected);
+            case "OVERDUE":
+                return ctx.getColor(R.color.status_overdue);
+            default:
+                return ctx.getColor(R.color.text_secondary);
         }
     }
 
     @Override
-    public int getItemCount() { return records.size(); }
+    public int getItemCount() {
+        return records.size();
+    }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvBookTitle, tvUserName, tvBorrowDate, tvDueDate, tvStatus, tvPenalty;

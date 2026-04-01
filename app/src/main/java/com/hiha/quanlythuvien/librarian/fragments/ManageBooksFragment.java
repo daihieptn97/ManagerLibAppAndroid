@@ -30,30 +30,33 @@ public class ManageBooksFragment extends Fragment {
     private EditText etSearch;
     private TextView tvResultCount;
 
+    // Cập nhật lại các ID trong onCreateView
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_manage_books, container, false);
 
         db = AppDatabase.getInstance(requireContext());
-        etSearch = view.findViewById(R.id.etSearchBooks);
+        // Sử dụng ID mới từ XML đã sửa
+        etSearch = view.findViewById(R.id.etSearch);
         tvResultCount = view.findViewById(R.id.tvResultCount);
         RecyclerView rvBooks = view.findViewById(R.id.rvBooks);
         FloatingActionButton fabAddBook = view.findViewById(R.id.fabAddBook);
 
-        adapter = new BookAdapter(new BookAdapter.OnBookClickListener() {
-            @Override
-            public void onBookClick(Book book) {
-                Intent intent = new Intent(requireContext(), AddEditBookActivity.class);
-                intent.putExtra(Constants.EXTRA_BOOK_ID, book.getBookId());
-                startActivity(intent);
-            }
+        // Setup Adapter
+        adapter = new BookAdapter(book -> {
+            Intent intent = new Intent(requireContext(), AddEditBookActivity.class);
+            intent.putExtra(Constants.EXTRA_BOOK_ID, book.getBookId());
+            startActivity(intent);
         });
+
         rvBooks.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvBooks.setAdapter(adapter);
 
+        // Lắng nghe sự kiện search
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // Thực hiện search ngay khi gõ
                 loadBooks(s.toString().trim());
             }
             @Override public void afterTextChanged(Editable s) {}
@@ -67,6 +70,7 @@ public class ManageBooksFragment extends Fragment {
         return view;
     }
 
+
     @Override
     public void onResume() {
         super.onResume();
@@ -76,15 +80,19 @@ public class ManageBooksFragment extends Fragment {
     private void loadBooks(String query) {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             List<Book> books;
+            // Tối ưu: Nếu query quá ngắn thì load hết, nếu >= 1 ký tự mới search
             if (query.isEmpty()) {
                 books = db.bookDao().getAll();
             } else {
+                // Đảm bảo trong BookDao của bạn, câu lệnh LIKE đã được bao bọc bởi % %
+                // Ví dụ: @Query("SELECT * FROM books WHERE title LIKE '%' || :query || '%'")
                 books = db.bookDao().search(query);
             }
-            if (getActivity() != null) {
+
+            if (isAdded() && getActivity() != null) { // Kiểm tra fragment còn tồn tại không
                 requireActivity().runOnUiThread(() -> {
                     adapter.setBooks(books);
-                    tvResultCount.setText(books.size() + " sách");
+                    tvResultCount.setText(String.format("Tìm thấy: %d sách", books.size()));
                 });
             }
         });

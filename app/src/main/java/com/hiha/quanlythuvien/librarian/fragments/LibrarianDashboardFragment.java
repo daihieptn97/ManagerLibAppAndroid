@@ -75,7 +75,7 @@ public class LibrarianDashboardFragment extends Fragment {
             for (BorrowRecord r : pendingList) {
                 Book book = db.bookDao().findById(r.getBookId());
                 User user = db.userDao().findById(r.getUserId());
-                pendingItems.add(new BorrowRecord());
+                pendingItems.add(new BorrowRecord(user.getUserId(), book.getBookId(), r.getDueDate()));
             }
 
             if (getActivity() != null) {

@@ -26,7 +26,7 @@ public class SplashActivity extends AppCompatActivity {
                 startActivity(new Intent(this, LoginActivity.class));
             }
             finish();
-        }, 2000);
+        }, 500);
     }
 
     private void navigateByRole(String role) {

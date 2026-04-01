@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/gray_light"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <TextView
@@ -56,12 +57,6 @@
             android:text="Đã Trả" />
     </com.google.android.material.tabs.TabLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvRecords"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="8dp" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvBorrows"
         android:layout_width="match_parent"
