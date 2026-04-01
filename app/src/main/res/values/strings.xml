@@ -46,6 +46,7 @@
     <string name="approve">Duyệt Mượn</string>
     <string name="statistics">Thống Kê</string>
     <string name="users">Người Dùng</string>
+    <string name="readers">Độc Giả</string>
     <string name="settings">Cài Đặt</string>
     <string name="logs">Nhật Ký</string>
     <string name="logout">Đăng Xuất</string>

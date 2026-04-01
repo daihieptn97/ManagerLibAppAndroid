@@ -64,7 +64,6 @@ public class AddEditBookActivity extends AppCompatActivity {
         etCategory = findViewById(R.id.etCategory);
 
 
-
         int bookId = getIntent().getIntExtra(Constants.EXTRA_BOOK_ID, -1);
         if (bookId != -1) {
             isEditMode = true;
@@ -175,19 +174,24 @@ public class AddEditBookActivity extends AppCompatActivity {
                 book.setDescription(description);
                 book.setCreatedAt(now);
                 book.setUpdatedAt(now);
-                db.bookDao().insert(book);
+                long res = db.bookDao().insert(book);
+                android.util.Log.d("DEBUG123", "saveBook: " + res + "/" + book.getTitle());
 
-                Log log = new Log();
-                log.setUserId(session.getUserId());
-                log.setAction("ADD_BOOK");
-                log.setDescription("Thêm sách mới: " + title);
-                log.setCreatedAt(now);
-                db.logDao().insert(log);
+//                Log log = new Log();
+//                log.setUserId(session.getUserId());
+//                log.setAction("ADD_BOOK");
+//                log.setDescription("Thêm sách mới: " + title);
+//                log.setCreatedAt(now);
+//                db.logDao().insert(log);
 
-                runOnUiThread(() -> {
-                    Toast.makeText(this, "Đã thêm sách thành công", Toast.LENGTH_SHORT).show();
-                    finish();
-                });
+                if (res > 0) {
+                    runOnUiThread(() -> {
+                        Toast.makeText(this, "Đã thêm sách thành công", Toast.LENGTH_SHORT).show();
+                        finish();
+                    });
+                } else {
+                    Toast.makeText(this, "Thêm sách thất bại", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }

@@ -1,9 +1,11 @@
 package com.hiha.quanlythuvien;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Window;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -17,6 +19,23 @@ public class SplashActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+
+
+        Window window = getWindow();
+
+        // ✅ Set status bar color trực tiếp - KHÔNG dùng XML
+        window.setStatusBarColor(getResources().getColor(R.color.green_primary_dark));
+
+        // ✅ Icon trắng (API 23+)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            window.getDecorView().setSystemUiVisibility(0);
+        }
+
+
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             SessionManager session = new SessionManager(this);

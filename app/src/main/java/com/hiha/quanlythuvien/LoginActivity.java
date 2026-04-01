@@ -20,7 +20,9 @@ import com.hiha.quanlythuvien.reader.ReaderMainActivity;
 import com.hiha.quanlythuvien.utils.Constants;
 import com.hiha.quanlythuvien.utils.HashUtils;
 import com.hiha.quanlythuvien.utils.SessionManager;
-
+import android.os.Build;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 public class LoginActivity extends AppCompatActivity {
     private TextInputEditText etEmail, etPassword;
     private Button btnLogin;
@@ -32,16 +34,33 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
 
-        Window window = getWindow();
 
-// BẮT BUỘC dòng này
-        window.setStatusBarColor(getResources().getColor(R.color.green_primary_dark));
+//
+//        Window window = getWindow();
+//
+//        // ✅ API 21+: Đặt màu status bar
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+//            window.setStatusBarColor(getResources().getColor(R.color.green_primary_dark));
+//        }
+//
+//        // ✅ API 23+: Đặt màu icon (white)
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+//            View decorView = window.getDecorView();
+//            decorView.setSystemUiVisibility(0); // Icon trắng trên nền sáng
+//        }
+//
+//        // ✅ API 30+: Dùng WindowCompat (modern approach)
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+//            WindowCompat.setDecorFitsSystemWindows(window, false);
+//            WindowInsetsControllerCompat insetsController =
+//                    new WindowInsetsControllerCompat(window, window.getDecorView());
+//            insetsController.setAppearanceLightStatusBars(false); // White icons
+//        }
 
-// Tắt status bar trắng (icon đen)
-        View decor = window.getDecorView();
-        decor.setSystemUiVisibility(0);
-        getWindow().setStatusBarColor(Color.RED);
 
 
         setContentView(R.layout.activity_login);

@@ -9,6 +9,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.hiha.quanlythuvien.R;
 import com.hiha.quanlythuvien.admin.fragments.AdminDashboardFragment;
 import com.hiha.quanlythuvien.admin.fragments.LogsFragment;
+import com.hiha.quanlythuvien.admin.fragments.ReaderManagementFragment;
 import com.hiha.quanlythuvien.admin.fragments.SystemSettingsFragment;
 import com.hiha.quanlythuvien.admin.fragments.UserManagementFragment;
 import com.hiha.quanlythuvien.reader.fragments.AccountFragment;
@@ -33,12 +34,18 @@ public class AdminMainActivity extends AppCompatActivity {
                 loadFragment(new AdminDashboardFragment());
             } else if (id == R.id.nav_users) {
                 loadFragment(new UserManagementFragment());
-            } else if (id == R.id.nav_settings) {
+            }
+//            else if (id == R.id.nav_readers) {
+//                loadFragment(new ReaderManagementFragment());
+//            }
+            else if (id == R.id.nav_settings) {
                 loadFragment(new SystemSettingsFragment());
-            } else if (id == R.id.nav_logs) {
+            }
+//            else if (id == R.id.nav_logs) {
+//                loadFragment(new AccountFragment());
+//            }
+            else if (id == R.id.nav_account) {
                 loadFragment(new AccountFragment());
-            } else if (id == R.id.nav_account) {
-                loadFragment( new AccountFragment());
             }
 
             return true;

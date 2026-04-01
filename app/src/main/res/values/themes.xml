@@ -4,15 +4,21 @@
         <item name="colorPrimaryDark">@color/green_primary_dark</item>
         <item name="colorAccent">@color/green_accent</item>
 
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">false</item>
+
         <item name="actionBarStyle">@style/MyActionBar</item>
 
 <!--        <item name="android:fitsSystemWindows">true</item>-->
 
+        <item name="android:statusBarColor">@color/green_primary_dark</item>
+
     </style>
 
-    <style name="Theme.Quanlythuvien" parent="Base.Theme.Quanlythuvien" />
+
+    <style name="Theme.Quanlythuvien" parent="Base.Theme.Quanlythuvien">
+        <!-- Riêng status bar, không conflict với ActionBar background -->
+        <item name="android:statusBarColor">@color/green_primary_dark</item>
+    </style>
+
 
     <style name="MyActionBar" parent="Widget.Material3.ActionBar.Solid">
         <item name="background">@color/green_primary</item>
