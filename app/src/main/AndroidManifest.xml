@@ -32,7 +32,8 @@
 
         <!-- Librarian screens -->
         <activity android:name=".librarian.LibrarianMainActivity" android:exported="false"/>
-        <activity android:name=".librarian.AddEditBookActivity" android:exported="false"/>
+        <activity android:name=".librarian.AddEditBookActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
 
         <!-- Admin screens -->
         <activity android:name=".admin.AdminMainActivity" android:exported="false"/>
